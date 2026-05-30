@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <!-- Premium metallic gradient mapping pure white to a rich silver look -->
+    <linearGradient id="premiumSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#f3f4f6" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+  </defs>
+  <!-- Beautifully proportioned architectural letter 'h' with clean geometric arcs, enlarged to utilize the viewport -->
+  <path d="M5 5 H28 V36 C35 25 48 22 62 22 C80 22 95 34 95 52 V95 H72 V55 C72 45 66 41 57 41 C48 41 28 47 28 60 V95 H5 Z" fill="url(#premiumSilver)" />
+</svg>

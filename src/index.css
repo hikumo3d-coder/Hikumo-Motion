@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@100;200;300;400;500&family=Pinyon+Script&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+  --font-script: "Pinyon Script", cursive;
+}
+
+/* Custom Reset and Scroll Smoothness */
+html {
+  scroll-behavior: smooth;
+  background-color: #0a0a0a;
+  color: #ffffff;
+  font-feature-settings: "blwf" on, "cv09" on, "cv03" on, "cv04" on, "cv11" on;
+}
+
+@media (min-width: 768px) {
+  html, body, *, a, button, [role="button"], select, input, textarea, .cursor-pointer, .media-card {
+    cursor: none !important;
+  }
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background-color: #0a0a0a;
+}
+
+/* Custom Selection Highlight - previous dark grey/silver on dark, vibrant royal blue on light */
+::selection, *::selection {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.light-mode-active ::selection, .light-mode-active *::selection {
+  background-color: rgba(0, 102, 255, 0.35) !important;
+  color: #ffffff !important;
+}
+
+/* Slower dot pulse */
+.dot-pulse-slow {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  background-color: #0066ff;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-pulse-slow::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 1px solid #0066ff;
+  animation: pulse-ring-slow 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes pulse-ring-slow {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Elegant Dark design utility classes */
+.tracking-tightest {
+  letter-spacing: -0.05em;
+}
+
+.tracking-ultra-wide {
+  letter-spacing: 0.22em;
+}
+
+.mask-text {
+  background: linear-gradient(to bottom, #fff 40%, #888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.media-card {
+  background: #0d0d0d;
+  border: 1px solid #141414;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: border-color 0.3s ease, transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-style: preserve-3d;
+}
+
+.media-card:hover {
+  border-color: rgba(59, 130, 246, 0.45); /* Elegant subtle cobalt blue border on hover */
+}
+
+/* Fluid inner parallax transition with delay/decay on hover */
+.media-card img,
+.media-card video {
+  transform: translate(0, 0) scale(1.02);
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.media-card:hover img,
+.media-card:hover video {
+  transform: translate(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -10px)) scale(1.08);
+  transition: transform 0.4s cubic-bezier(0.1, 0.8, 0.3, 1); /* organic lag/decay */
+}
+
+/* Status Indicator (pure static blue dot) */
+.status-pulse {
+  width: 6px;
+  height: 6px;
+  background-color: #3b82f6;
+  border-radius: 50%;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Header Status Indicator with premium pulsing ring */
+.status-pulse-header {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  background-color: #3b82f6;
+  border-radius: 50%;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.status-pulse-header::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50%;
+  border: 1px solid #3b82f6;
+  animation: pulse-ring-header 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes pulse-ring-header {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Minimalist premium text entrance animations */
+@keyframes fluid-dispersion {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.title-glass-fluid {
+  background-image: linear-gradient(135deg, 
+    #0099ff17 0%,    /* Royal navy blue */
+    #0066ff 50%,   /* Pure royal blue (brightest punch matching "All Projects") */
+    #17255444 100%   /* Deep midnight blue */
+  );
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fluid-dispersion 4s ease-in-out infinite alternate;
+}
+
+@keyframes fade-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fade-slide-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+/* Micro-interaction lines (Underline hover effects) */
+.hover-underline {
+  position: relative;
+}
+
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Subtle image load blur-up effect */
+.img-blur-up {
+  filter: blur(10px);
+  transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.img-blur-up.loaded {
+  filter: blur(0);
+}
+
+/* Hide scrollbars but keep scrolling */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}

@@ -563,7 +563,7 @@ export default function App() {
                 <p className={`text-xs sm:text-sm leading-relaxed font-light ${
                   isBright ? 'text-stone-600' : 'text-neutral-400'
                 }`}>
-                  Synthesizing physical light waves, mechanical gear motion, and modular design. Based in <span className={`cursor-pointer italic transition-colors duration-300 ${isBright ? 'text-stone-900 hover:text-[#0066ff]' : 'text-white hover:text-[#0066ff]'}`}>Antananarivo, Madagascar</span>.
+                  3D Artist - Motion Designer. Based in <span className={`cursor-pointer italic transition-colors duration-300 ${isBright ? 'text-stone-900 hover:text-[#0066ff]' : 'text-white hover:text-[#0066ff]'}`}>Antananarivo, Madagascar</span>.
                 </p>
                 <div className="pt-2 flex flex-wrap gap-2.5">
                   <a 

@@ -1,0 +1,4 @@
+[build]
+  base = "JESUS CHRIST - HIKUMO MOTION"
+  command = "npm install && npm run build"
+  publish = "dist"
